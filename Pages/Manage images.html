@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Manage Product Images - Catherine Bakery</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <style>
+        .uploader { max-width:900px; margin:2rem auto; padding:1.5rem; background:var(--white); border-radius:12px; box-shadow:var(--shadow); }
+        .preview-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:1rem; margin-top:1rem; }
+        .preview-item { padding:0.5rem; border:1px dashed var(--warm-accent); border-radius:8px; text-align:center; background:var(--warm-light); }
+        .preview-item img { width:100%; height:120px; object-fit:cover; border-radius:6px; display:block; margin-bottom:0.5rem; }
+        .mapping-list { margin-top:1rem; max-height:220px; overflow:auto; background:#fff; padding:0.6rem; border-radius:8px; border:1px solid var(--warm-accent); }
+        .mapping-row { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:6px 4px; border-bottom:1px dashed #eee; }
+        .small { font-size:0.9rem; color:#555; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1 class="section-title">Manage Product Images</h1>
+
+        <div class="uploader">
+            <p class="small">Build a JSON mapping (id → path) for product images. After exporting, save the JSON to <code>assets/images.json</code> and copy image files to <code>assets/products/</code>.</p>
+
+            <label for="productId">Product ID (required)</label>
+            <input id="productId" placeholder="e.g. 1" />
+
+            <label for="imageFile" style="margin-top:0.6rem; display:block;">Choose image (local preview)</label>
+            <input id="imageFile" type="file" accept="image/*" />
+
+            <div style="margin-top:0.8rem;">
+                <button id="addMappingBtn" class="btn btn-primary">Add mapping to list</button>
+                <button id="exportBtn" class="btn btn-secondary" style="margin-left:8px;">Export JSON & Copy</button>
+            </div>
+
+            <div class="preview-grid" id="previewGrid" aria-live="polite"></div>
+
+            <div class="mapping-list" id="mappingList" aria-live="polite"></div>
+
+            <div style="margin-top:1rem;">
+                <h4>Instructions</h4>
+                <ol>
+                    <li>Enter a product ID matching the <code>id</code> in <code>validation.js</code>.</li>
+                    <li>Select an image file for preview. Suggested path will be <code>assets/products/filename.ext</code>.</li>
+                    <li>Click "Export JSON & Copy", then save the JSON to <code>assets/images.json</code> and place your image files in <code>assets/products/</code>.</li>
+                </ol>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const imageFile = document.getElementById('imageFile');
+        const productIdInput = document.getElementById('productId');
+        const previewGrid = document.getElementById('previewGrid');
+        const mappingList = document.getElementById('mappingList');
+        const addBtn = document.getElementById('addMappingBtn');
+        const exportBtn = document.getElementById('exportBtn');
+
+        const mappings = {};
+
+        function createPreviewBlob(file) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        addBtn.addEventListener('click', async () => {
+            const id = productIdInput.value.trim();
+            const file = imageFile.files[0];
+            if (!id) { alert('Please enter a product ID'); return; }
+            if (!file) { alert('Please select an image file'); return; }
+
+            const suggestedPath = `assets/products/${file.name}`;
+            const dataUrl = await createPreviewBlob(file);
+
+            const item = document.createElement('div');
+            item.className = 'preview-item';
+            item.innerHTML = `<img src="${dataUrl}" alt="${file.name}"><div class="small">${suggestedPath}</div>`;
+            previewGrid.appendChild(item);
+
+            mappings[String(id)] = suggestedPath;
+            updateMappingList();
+
+            imageFile.value = '';
+            productIdInput.value = '';
+        });
+
+        function updateMappingList() {
+            mappingList.innerHTML = '';
+            Object.keys(mappings).forEach(k => {
+                const row = document.createElement('div');
+                row.className = 'mapping-row';
+                row.innerHTML = `<div><strong>${k}</strong> <span class="small">→</span> <span class="small">${mappings[k]}</span></div>
+                                 <button class="btn" data-key="${k}">Remove</button>`;
+                mappingList.appendChild(row);
+            });
+
+            mappingList.querySelectorAll('button').forEach(b => {
+                b.addEventListener('click', () => {
+                    const key = b.dataset.key;
+                    delete mappings[key];
+                    updateMappingList();
+                });
+            });
+        }
+
+        exportBtn.addEventListener('click', async () => {
+            const json = JSON.stringify(mappings, null, 2);
+            try {
+                await navigator.clipboard.writeText(json);
+                alert('JSON copied to clipboard. Save it to assets/images.json in your project folder.');
+            } catch (err) {
+                const w = window.open('');
+                w.document.write('<pre>' + json + '</pre>');
+                alert('Unable to copy automatically. A window was opened with the JSON — copy it and save to assets/images.json.');
+            }
+        });
+    </script>
+</body>
+</html>

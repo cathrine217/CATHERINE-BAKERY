@@ -1,0 +1,1941 @@
+/* 
+  Catherine Bakery - style.css
+  Purpose: Site-wide styles for header, navigation, layout, components (products, forms, modal),
+           responsive behaviour and print rules.
+  Notes: Variables at top make theme adjustments simple. Comments added for clarity.
+*/
+
+/* =========================
+   CSS Variables & Reset
+   =========================
+   - Define theme colours and global transitions/shadows
+   - Reset margins/padding and set box-sizing
+*/
+:root {
+    --primary: SaddleBrown;          /* Brand primary (SaddleBrown) */
+    --secondary:tan;        /* Accent secondary (Tan) */
+    --accent: rust;           /* Accent (Cedar) */
+    --light:sienna;            /* Light background (Cornsilk) */
+    --warm-light: Blanchealmond;       /* Warm light (BlanchedAlmond) */
+    --warm-accent:PeachPuff;      /* Warm accent (PeachPuff) */
+    --dark: chocolate;             /* Dark text/balances */
+    --text:black;             /* Main body text colour */
+    --white:white;            /* White */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Default card shadow */
+    --transition: all 0.3s ease; /* Default transition timing */
+}
+
+/* Global reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling for in-page anchors */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Base typography and page background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--light) 0%, var(--warm-light) 100%);
+    overflow-x: hidden; /* Avoid horizontal scroll caused by shadows/offsets */
+}
+
+/* =========================
+   Layout utilities
+   ========================= */
+/* Central container used across pages to constrain content width */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================
+   Header & Navigation
+   =========================
+   - Sticky header with brand logo, title and nav links
+   - Mobile menu button is toggled via JS to open/close nav
+*/
+header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--white);
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Header inner layout stacks logo + nav; adapts at small screens */
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Logo area: image + text */
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Brand image styling (circular thumbnail) */
+.header-logo {
+    height: 80px;
+    width: auto;
+    border-radius: 50%;
+    border: 3px solid var(--secondary);
+}
+
+/* Big brand heading */
+.header-title {
+    font-size: 2.2rem;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Small student info text below the title */
+.student-info {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    text-align: center;
+}
+
+/* Navigation container full width beneath logo */
+nav {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Horizontal nav links centered; responsive wraps */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Nav link appearance - pill shaped buttons */
+.nav-links li a {
+    display: block;
+    padding: 0.8rem 1.8rem;
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    border-radius: 30px;
+    font-weight: 600;
+    transition: var(--transition);
+    color: var(--dark);
+    border: 2px solid transparent;
+    text-decoration: none;
+}
+
+/* Active and hover state for nav items */
+.nav-links li a:hover,
+.nav-links li a.active {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(139, 69, 19, 0.3);
+    border-color: var(--secondary);
+}
+
+/* Mobile menu button used to toggle nav visibility on small screens */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: var(--transition);
+}
+
+.mobile-menu-btn:hover {
+    color: var(--secondary);
+}
+
+/* =========================
+   Main content & utility classes
+   ========================= */
+main {
+    padding: 3rem 0;
+    min-height: calc(100vh - 200px);
+}
+
+/* Button base styles used by anchor/button elements site-wide */
+.btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(135deg, var(--warm-accent) 0%, var(--secondary) 100%);
+    color: var(--dark);
+    border-radius: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--warm-accent) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px chocolate(139, 69, 19, 0.25);
+    border-color: var(--primary);
+}
+
+/* Primary and secondary variants for CTA emphasis */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    color: var(--white);
+    border: 2px solid var(--accent);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    box-shadow: 0 8px 20px rgba(165, 42, 42, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--primary);
+}
+
+/* Section titles use decorative underline */
+.section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+    color: var(--primary);
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+/* Simple text centering utility and spacing helpers */
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mt-3 { margin-top: 3rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.mb-3 { margin-bottom: 3rem; }
+
+/* =========================
+   Homepage hero styles
+   =========================
+   - Uses a background image with an overlay gradient
+*/
+.hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: 
+        linear-gradient(rgba(139, 69, 19, 0.8), rgba(165, 42, 42, 0.9)),
+        url('./assets/bakery-hero.jpg') center/cover;
+    color: var(--white);
+    border-radius: 15px;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   Feature cards and preview sections
+   =========================
+   - Reusable card styles used across features, products, testimonials
+*/
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 2px solid var(--warm-accent);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+/* Small product preview used on home */
+.products-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.product-preview {
+    text-align: center;
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--warm-accent);
+    transition: var(--transition);
+}
+
+.product-preview:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+}
+
+.product-preview img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.product-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0.5rem 0;
+}
+
+/* =========================
+   CTA, Testimonials & common sections
+   ========================= */
+.cta-section {
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    margin: 3rem 0;
+    text-align: center;
+    border: 2px solid var(--primary);
+}
+
+.cta-section h2 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Testimonials container styling */
+.testimonials {
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    padding: 4rem 0;
+    margin: 3rem 0;
+    border-radius: 15px;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.testimonial-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    border-left: 6px solid var(--primary);
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 4rem;
+    color: var(--warm-accent);
+    font-family: Georgia, serif;
+}
+
+.testimonial-content p {
+    font-style: italic;
+    margin-bottom: 1rem;
+    color: #555;
+}
+
+.testimonial-author h4 {
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+}
+
+.testimonial-author p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   About page and values grid
+   ========================= */
+.about-section {
+    margin-bottom: 3rem;
+    padding: 2.5rem;
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--warm-accent);
+}
+
+.about-section h2 {
+    color: var(--primary);
+    border-bottom: 3px solid var(--warm-accent);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.value-item {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.value-item:hover {
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.value-item i {
+    font-size: 2rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+/* =========================
+   Products page grid & cards
+   =========================
+   - product-card used by JS to inject product list
+*/
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.product-card {
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 50%);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid var(--warm-accent);
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    box-shadow: 0 12px 30px rgba(139, 69, 19, 0.25);
+
+}
+.product-img {
+    width: 100%;
+    /* Medium-sized product image for products page */
+    height: 150px;            /* desktop / large screens */
+    max-height: 150px;
+    object-fit: cover;
+    display: block;
+    border-radius: 6px 6px 0 0;
+}
+/* Responsive adjustments for medium image sizing */
+@media (max-width: 300px) {
+    .product-img {
+        height: 300px;
+    }
+}
+@media (max-width: 768px) {
+    .product-img {
+        height: 180px;
+    }
+}
+@media (max-width: 480px) {
+    .product-img {
+        height: 140px;
+    }
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.product-description {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.product-price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.product-old-price {
+    font-size: 1rem;
+    color: #999;
+    text-decoration: line-through;
+    margin-left: 10px;
+}
+
+/* Meta row inside product card for category/rating */
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--warm-accent);
+}
+
+.product-category {
+    background: var(--warm-accent);
+    color: var(--primary);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.product-rating {
+    color: #ffc107;
+    font-size: 0.9rem;
+}
+
+/* Small badge (e.g., New, Sale, Out of stock) */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.product-badge.out-of-stock {
+    background: #666;
+}
+
+/* =========================
+   Search bar & autosuggest UI
+   ========================= */
+.search-container {
+    max-width: 600px;
+    margin: 2rem auto 3rem;
+    position: relative;
+}
+
+.search-box {
+    display: flex;
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    border: 2px solid var(--warm-accent);
+}
+
+/* Focus state propagates to the whole search box */
+.search-box:focus-within {
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+#searchInput {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: transparent;
+}
+
+/* Button inside search box */
+.search-btn {
+    padding: 1rem 1.5rem;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+}
+
+.search-btn:hover {
+    background: var(--accent);
+}
+
+/* Dropdown results shown under search input */
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-top: 0.5rem;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+    border: 2px solid var(--warm-accent);
+}
+
+/* Each result rows */
+.search-result-item {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--warm-accent);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-result-item:hover {
+    background: var(--warm-light);
+}
+
+/* Small image thumbnail for each result */
+.search-result-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.search-result-info {
+    flex: 1;
+}
+
+.search-result-name {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+}
+
+.search-result-price {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   Filters & No results
+   ========================= */
+.filter-section {
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    border: 2px solid var(--warm-accent);
+}
+
+.filter-title {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.filter-btn {
+    padding: 0.8rem 1.5rem;
+    background: var(--warm-light);
+    border: 2px solid var(--warm-accent);
+    border-radius: 25px;
+    color: var(--dark);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* Displayed when search/filter yields no results */
+.no-results {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #666;
+    display: none;
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    border-radius: 15px;
+    border: 2px solid var(--warm-accent);
+}
+
+.no-results i {
+    font-size: 3rem;
+    color: var(--warm-accent);
+    margin-bottom: 1rem;
+}
+
+.no-results h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.no-results p {
+    color: #888;
+}
+
+/* =========================
+   Contact page helpers & quick actions
+   ========================= */
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+    border: 2px solid var(--warm-accent);
+}
+
+.contact-card:hover {
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    transform: translateY(-5px);
+}
+
+.contact-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--warm-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: var(--primary);
+    font-size: 2rem;
+    transition: var(--transition);
+}
+
+.contact-card:hover .contact-icon {
+    background: var(--primary);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.contact-card h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.contact-card p {
+    color: #666;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.contact-card a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.contact-card a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Quick actions grid (call, email, directions etc.) */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    color: var(--dark);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+}
+
+/* Contact table styles for tabular contact info */
+.contact-table-container {
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin: 3rem 0;
+    border: 2px solid var(--warm-accent);
+}
+
+.contact-table-container h2 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.contact-table {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.contact-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--warm-accent);
+}
+
+.contact-table tr:last-child td {
+    border-bottom: none;
+}
+
+.contact-table td:first-child {
+    font-weight: 600;
+    color: var(--primary);
+    width: 40%;
+}
+
+.contact-table a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.contact-table a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* =========================
+   Map, forms, and enquiry-specific styles
+   ========================= */
+.map-container {
+    margin: 3rem 0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--warm-accent);
+}
+
+.map-container h2 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+}
+
+/* Shared contact & enquiry form styles */
+.contact-form,
+.enquiry-form {
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 2px solid var(--warm-accent);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.enquiry-form {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+/* Fieldset styling used across multi-step enquiry form */
+.form-section {
+    border: none;
+    margin: 0;
+    padding: 2rem;
+    border-bottom: 1px solid var(--warm-accent);
+    background: rgba(255, 255, 255, 0.7);
+    transition: var(--transition);
+}
+
+.form-section:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+}
+
+.form-section legend {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary);
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+    width: auto;
+}
+
+.form-section legend i {
+    margin-right: 0.5rem;
+    color: var(--accent);
+}
+
+/* Two-column form rows */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* Standard input, textarea and select styling */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--warm-accent);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+/* Focus state to improve accessibility */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
+}
+
+/* =========================
+   Enquiry form progress & steps
+   ========================= */
+.progress-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin: 3rem 0;
+    position: relative;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Background progress bar line behind step circles */
+.progress-indicator::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--warm-light), var(--warm-accent));
+    z-index: 1;
+    border-radius: 2px;
+}
+
+/* Visual step markers */
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    border: 3px solid var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+/* Active & completed step visual states */
+.progress-step.active .step-number {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-color: var(--warm-accent);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.progress-step.completed .step-number {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    border-color: var(--warm-accent);
+    color: var(--white);
+}
+
+.progress-step span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.progress-step.active span {
+    color: var(--primary);
+}
+
+/* Multi-step form: hide/show steps via .active class */
+.form-step {
+    display: none;
+    animation: fadeInUp 0.5s ease;
+}
+
+.form-step.active {
+    display: block;
+}
+
+/* Quantity selector with +/- controls */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    max-width: 150px;
+    border: 2px solid var(--warm-accent);
+    border-radius: 25px;
+    overflow: hidden;
+    background: var(--white);
+}
+
+.quantity-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: linear-gradient(135deg, var(--warm-light) 0%, var(--warm-accent) 100%);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--dark);
+}
+
+.quantity-btn:hover {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: var(--white);
+}
+
+.quantity-selector input {
+    width: 60px;
+    height: 40px;
+    border: none;
+    text-align: center;
+    padding: 0;
+    background: var(--white);
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* Character counter UI for long message fields */
+.char-count {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+.char-count.warning {
+    color: #ff9800;
+}
+
+.char-count.error {
+    color: #f44336;
+    font-weight: bold;
+}
+
+/* Checkbox/radio custom visuals */
+.checkbox-label,
+.radio-label {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.checkbox-label input,
+.radio-label input {
+    display: none;
+}
+
+.checkmark,
+.radiomark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--warm-accent);
+    border-radius: 4px;
+    margin-right: 10px;
+    position: relative;
+    flex-shrink: 0;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+.radiomark {
+    border-radius: 50%;
+}
+
+.checkbox-label:hover input ~ .checkmark,
+.radio-label:hover input ~ .radiomark {
+    background: var(--warm-accent);
+    border-color: var(--primary);
+}
+
+.checkbox-label input:checked ~ .checkmark {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-color: var(--primary);
+}
+
+.radio-label input:checked ~ .radiomark {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-color: var(--primary);
+}
+
+.checkbox-label input:checked ~ .checkmark::after {
+    content: "✓";
+    position: absolute;
+    color: white;
+    font-size: 14px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.radio-label input:checked ~ .radiomark::after {
+    content: "";
+    position: absolute;
+    display: block;
+    top: 4px;
+    left: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+}
+
+.checkbox-label a,
+.radio-label a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.checkbox-label a:hover,
+.radio-label a:hover {
+    text-decoration: underline;
+}
+
+/* Form navigation row between steps */
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--warm-accent);
+}
+
+/* Review blocks used on final step */
+.review-section {
+    background: linear-gradient(135deg, var(--warm-light) 0%, rgba(255, 218, 185, 0.3) 100%);
+    padding: 1.8rem;
+    border-radius: 12px;
+    margin-bottom: 1.8rem;
+    border-left: 5px solid var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.review-section h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px dashed var(--warm-accent);
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-item strong {
+    color: var(--primary);
+}
+
+.review-message {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--warm-accent);
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Success message displayed after submission */
+.success-message {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin: 2rem 0;
+    display: none;
+    border: 2px solid var(--warm-accent);
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: #27ae60;
+    margin-bottom: 1.5rem;
+}
+
+.success-message h2 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.success-message p {
+    color: #666;
+    margin-bottom: 0.8rem;
+    line-height: 1.6;
+}
+
+.success-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   Modal (product details)
+   ========================= */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* show modal with .show class (managed by JS) */
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--white) 0%, var(--warm-light) 100%);
+    border-radius: 20px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalFadeIn 0.3s ease;
+    border: 3px solid var(--warm-accent);
+}
+
+/* Modal open animation */
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Close button - circular accent in top-right */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dark);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    background: var(--warm-accent);
+}
+
+.close-btn:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Modal content layout: image + details */
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.modal-product-img {
+    width: 100%;
+    border-radius: 10px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.modal-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-title {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.modal-price {
+    font-size: 1.8rem;
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.modal-description {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.modal-features h4 {
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+}
+
+.modal-features ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-features li {
+    padding: 0.5rem 0;
+    color: #666;
+    border-bottom: 1px solid var(--warm-accent);
+}
+
+.modal-features li:last-child {
+    border-bottom: none;
+}
+
+.modal-features i {
+    color: var(--accent);
+    margin-right: 10px;
+    width: 20px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.modal-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--warm-accent);
+}
+
+/* =========================
+   Footer
+   ========================= */
+footer {
+    background: linear-gradient(135deg, var(--dark) 0%, #4E342E 100%);
+    color: var(--white);
+    padding: 3rem 0 1.5rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section {
+    position: relative;
+}
+
+.footer-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--warm-accent), var(--secondary));
+    border-radius: 3px;
+}
+
+.footer-section h3 {
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.footer-section p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+/* Footer links */
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: var(--white);
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--secondary);
+    padding-left: 5px;
+}
+
+/* Social icons in footer */
+.socials {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: var(--transition);
+    color: var(--white);
+    text-decoration: none;
+}
+
+.socials a:hover {
+    background-color: var(--secondary);
+    color: var(--dark);
+    transform: translateY(-5px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* =========================
+   Form validation & notifications
+   ========================= */
+.form-group.success input,
+.form-group.success select,
+.form-group.success textarea {
+    border-color: #4CAF50;
+    background-color: #f8fff8;
+}
+
+.form-group.error input,
+.form-group.error select,
+.form-group.error textarea {
+    border-color: #f44336;
+    background-color: #fff8f8;
+}
+
+.error-message {
+    color: #f44336;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    display: none;
+}
+
+.form-group.error .error-message {
+    display: block;
+}
+
+/* Simple spinner animation class */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.fa-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Notification toast styling */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    z-index: 10000;
+    animation: slideInRight 0.3s ease;
+    border-left: 4px solid var(--primary);
+    max-width: 400px;
+}
+
+.notification-success { border-left-color: #4CAF50; }
+.notification-error { border-left-color: #f44336; }
+.notification-warning { border-left-color: #ff9800; }
+.notification-info { border-left-color: #2196F3; }
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    padding: 5px;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   Responsive breakpoints
+   =========================
+   - Adjusts header, navigation, grid layouts and form behaviour
+*/
+@media (max-width: 768px) {
+    .header-content {
+        text-align: center;
+    }
+    
+    .logo-section {
+        flex-direction: column;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .nav-links li a {
+        border-radius: 5px;
+        margin: 0.5rem 1rem;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+    
+    nav {
+        display: none;
+    }
+    
+    nav.mobile-open {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        z-index: 1000;
+        padding: 1rem 0;
+    }
+    
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .modal-product {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.7rem;
+    }
+    
+    .products-preview,
+    .features-grid,
+    .values-grid,
+    .contact-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .form-section {
+        padding: 1.5rem;
+    }
+    
+    .form-navigation {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .form-navigation .btn {
+        width: 100%;
+    }
+    
+    .cta-actions,
+    .hero-actions,
+    .success-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-actions .btn,
+    .hero-actions .btn,
+    .success-actions .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .progress-indicator {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+    
+    .progress-indicator::before {
+        display: none;
+    }
+    
+    .search-container {
+        margin: 1rem auto 2rem;
+    }
+    
+    .search-box {
+        border-radius: 25px;
+    }
+    
+    #searchInput {
+        padding: 0.8rem 1rem;
+    }
+    
+    .search-btn {
+        padding: 0.8rem 1rem;
+        min-width: 50px;
+    }
+}
+
+/* Smallest phones adjustments */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .hero {
+        padding: 2rem 1rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.7rem;
+    }
+    
+    .products-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-section {
+        padding: 1rem;
+    }
+    
+    .form-section legend {
+        font-size: 1.1rem;
+    }
+    
+    .search-container {
+        margin: 1rem auto;
+    }
+    
+    .search-result-item {
+        padding: 0.8rem 1rem;
+    }
+    
+    .search-result-image {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+/* =========================
+   Print styles
+   =========================
+   - Minimal, removes decorative elements for readable prints
+*/
+@media print {
+    * {
+        background: transparent !important;
+        color: black !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+    
+    header, footer, .btn, .nav-links, .search-container {
+        display: none !important;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    main {
+        padding: 0;
+    }
+    
+    .product-card, .feature-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+    }
+    
+    a[href]:after {
+        content: " (" attr(href) ")";
+    }
+}

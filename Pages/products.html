@@ -1,0 +1,175 @@
+<!-- ...existing code... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for character set and responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page title for Products page -->
+    <title>Products - CATHERINE BAKERY</title>
+    
+    <!-- Stylesheets -->
+      <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="background-color: blanchedalmond;">
+    <!-- ===== HEADER SECTION ===== -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo and branding -->
+                <div class="logo-section">
+                    <a href="../index.html" class="logo-link">
+                        <img src="../assets/bakery-logo-design.1-231.webp" alt="Catherine Bakery Logo" class="header-logo">
+                        <div>
+                            <h1 class="header-title">CATHERINE BAKERY</h1>
+                            <p class="student-info">Student: Cathrine Letsoalo | ST10477325 | Web Development | Group 1</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Navigation with Products page active -->
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="../index.html" class="nav-link">Home</a></li>
+                        <li><a href="about.html" class="nav-link">About Us</a></li>
+                        <li><a href="products.html" class="nav-link active">Products</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                        <li><a href="enquiry.html" class="nav-link">Enquiry</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Mobile menu button -->
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        <div class="container">
+            <!-- Page Title and Description -->
+            <h1 class="section-title">Our Bakery Products</h1>
+            <p class="text-center">Discover our delicious range of freshly baked goods made with love and the finest ingredients.</p>
+            
+            <!-- ===== SEARCH FUNCTIONALITY ===== -->
+            <!-- Allows users to search through products dynamically -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button class="search-btn" onclick="searchProducts()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <!-- Dynamic search results container (populated by JavaScript) -->
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <!-- ===== IMAGE MANAGER (ADMIN) ===== -->
++           <!-- Use the image manager to build assets/images.json and preview files.
++                Open in a new tab, then export JSON and save to assets/images.json.
++                Place actual image files under assets/products/ with the same filenames. -->
++           <div class="about-section" style="margin-top:1.5rem;">
++               <h3 style="margin-bottom:0.5rem;">Manage Product Images</h3>
++               <p style="margin-bottom:0.8rem;">Create a mapping of product IDs → image paths and preview images. After exporting, save the JSON as <code>assets/images.json</code> and put your image files in <code>assets/products/</code>.</p>
++               <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
++                   <a href="manage-images.html" class="btn btn-secondary" target="_blank" rel="noopener">Open Image Manager</a>
++                   <button id="refreshImagesBtn" class="btn btn-primary">Reload Mappings</button>
++               </div>
++           </div>
+            
+            <!-- ===== PRODUCTS GRID ===== -->
+            <!-- Container for dynamically loaded products from JavaScript -->
+            <div class="products-container" id="productsContainer">
+                <!-- Products will be loaded by JavaScript from products array -->
+            </div>
+            
+            <!-- ===== NO RESULTS MESSAGE ===== -->
+            <!-- Displayed when search returns no matching products -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try adjusting your search terms</p>
+                <!-- Link to reset search and show all products -->
+                <a href="products.html" class="btn btn-primary">View All Products</a>
+            </div>
+            
+            <!-- ===== CALL TO ACTION SECTION ===== -->
+            <!-- Encourages custom orders for special requests -->
+            <div class="cta-section text-center">
+                <h2>Can't find what you're looking for?</h2>
+                <p>We specialize in custom orders and special requests</p>
+                <a href="enquiry.html" class="btn btn-primary">Make a Custom Enquiry</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== PRODUCT MODAL ===== -->
+    <!-- Popup modal for detailed product view (hidden by default) -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <!-- Close button for modal -->
+            <button class="close-btn" id="closeModal">&times;</button>
+            <div class="modal-body">
+                <!-- Container for dynamic modal content -->
+                <div class="modal-product" id="modalProductContent">
+                    <!-- Content will be inserted by JavaScript when product is clicked -->
+                </div>
+                <!-- Navigation between products in modal view -->
+                <div class="modal-nav">
+                    <button class="btn" id="prevProduct">Previous</button>
+                    <button class="btn" id="nextProduct">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER SECTION ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Company Information -->
+                <div class="footer-section">
+                    <h3>Catherine Bakery</h3>
+                    <p>Freshly baked with love since 2023. We're committed to providing the highest quality baked goods to our community.</p>
+                    <div class="socials">
+                        <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 54 Church Street, Polokwane, 0699</p>
+                    <p><i class="fas fa-phone-alt"></i> (076) 973-1104</p>
+                    <p><i class="fas fa-envelope"></i> info@catherinebakery.co.za</p>
+                </div>
+                
+                <!-- Business Hours -->
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 7am - 7pm</p>
+                    <p>Saturday: 8am - 5pm</p>
+                    <p>Sunday: 8am - 5pm</p>
+                </div>
+            </div>
+            
+            <!-- Copyright Notice -->
+            <div class="copyright">
+                <p>&copy; 2025 Catherine Bakery | Freshly Baked With Love | Student: Cathrine Letsoalo | ST10477325</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript file with product search, filtering, and modal functionality -->
+    <script src="validation.js"></script>
+</body>
+</html>
+<!--

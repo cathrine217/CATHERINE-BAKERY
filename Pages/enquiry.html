@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for character set and responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page title for Enquiry page -->
+    <title>Enquiry - CATHERINE BAKERY</title>
+    
+    <!-- Stylesheets -->
+      <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="background-color: blanchedalmond;">
+    <!-- ===== HEADER SECTION ===== -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo and branding -->
+                <div class="logo-section">
+                    <a href="../index.html" class="logo-link">
+                        <img src="../assets/bakery-logo-design.1-231.webp" alt="Catherine Bakery Logo" class="header-logo">
+                        <div>
+                            <h1 class="header-title">CATHERINE BAKERY - ENQUIRY FORM</h1>
+                            <p class="student-info">Student: Cathrine Letsoalo | ST10477325 | Web Development | Group 1</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Navigation with Enquiry page active -->
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="../index.html" class="nav-link">Home</a></li>
+                        <li><a href="about.html" class="nav-link">About Us</a></li>
+                        <li><a href="products.html" class="nav-link">Products</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                        <li><a href="enquiry.html" class="nav-link active">Enquiry</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Mobile menu button -->
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        <div class="container">
+            <!-- Page Title and Description -->
+            <h1 class="section-title">We'd Love to Hear From You!</h1>
+            <p class="text-center">Please fill in the form below for any enquiries, special orders, or custom baking requests.</p>
+            
+            <!-- ===== PROGRESS INDICATOR ===== -->
+            <!-- Visual progress tracker for multi-step form -->
+            <div class="progress-indicator">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span>Personal Info</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span>Enquiry Details</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span>Review & Submit</span>
+                </div>
+            </div>
+            
+            <!-- ===== ENQUIRY FORM ===== -->
+            <!-- Multi-step form with Netlify form handling -->
+            <form class="enquiry-form" id="enquiryForm" data-netlify="true" method="POST" name="enquiry">
+                <input type="hidden" name="form-name" value="enquiry">
+                
+                <!-- ===== STEP 1: PERSONAL INFORMATION ===== -->
+                <div class="form-step active" id="step1">
+                    <fieldset class="form-section">
+                        <legend><i class="fas fa-user"></i> Personal Information</legend>
+                        
+                        <!-- Name fields in two-column responsive layout -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                                <div class="error-message"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact fields in two-column responsive layout -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                                <div class="error-message"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Address field (optional) -->
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" rows="3" placeholder="Enter your full address"></textarea>
+                        </div>
+                    </fieldset>
+                    
+                    <!-- Navigation to next step -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary" id="nextToStep2">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                
+                <!-- ===== STEP 2: ENQUIRY DETAILS ===== -->
+                <div class="form-step" id="step2">
+                    <fieldset class="form-section">
+                        <legend><i class="fas fa-question-circle"></i> Enquiry Details</legend>
+                        
+                        <!-- Enquiry Type Selection Dropdown -->
+                        <div class="form-group">
+                            <label for="enquiryType">Type of Enquiry *</label>
+                            <select id="enquiryType" name="enquiryType" required>
+                                <option value="">Select enquiry type</option>
+                                <option value="general">General Information</option>
+                                <option value="custom-order">Custom Order</option>
+                                <option value="catering">Catering Services</option>
+                                <option value="wholesale">Wholesale Pricing</option>
+                                <option value="complaint">Complaint</option>
+                                <option value="compliment">Compliment</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <!-- Product Selection (conditionally shown for order-related enquiries) -->
+                        <div class="form-group" id="productSelection" style="display: none;">
+                            <label for="productInterest">Product of Interest</label>
+                            <select id="productInterest" name="productInterest">
+                                <option value="">Select a product</option>
+                                <option value="chocolate-cake">Chocolate Cake</option>
+                                <option value="red-velvet">Red Velvet Cake</option>
+                                <option value="carrot-cake">Carrot Cake</option>
+                                <option value="artisan-bread">Artisan Bread</option>
+                                <option value="sourdough">Sourdough Loaf</option>
+                                <option value="baguette">Baguette</option>
+                                <option value="croissant">Butter Croissant</option>
+                                <option value="fruit-tart">Fruit Tart</option>
+                                <option value="custom">Custom Creation</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Event Date Picker (conditionally shown for order-related enquiries) -->
+                        <div class="form-group" id="eventDateContainer" style="display: none;">
+                            <label for="eventDate">Event/Required Date</label>
+                            <input type="date" id="eventDate" name="eventDate" min="">
+                        </div>
+                        
+                        <!-- Quantity Selector with increment/decrement buttons -->
+                        <div class="form-group">
+                            <label for="quantity">Quantity (if applicable)</label>
+                            <div class="quantity-selector">
+                                <button type="button" class="quantity-btn" id="decreaseQuantity">-</button>
+                                <input type="number" id="quantity" name="quantity" value="1" min="1" max="100">
+                                <button type="button" class="quantity-btn" id="increaseQuantity">+</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Budget Range Selection Dropdown -->
+                        <div class="form-group">
+                            <label for="budget">Budget Range (ZAR)</label>
+                            <select id="budget" name="budget">
+                                <option value="">Select budget range</option>
+                                <option value="0-200">R0 - R200</option>
+                                <option value="201-500">R201 - R500</option>
+                                <option value="501-1000">R501 - R1000</option>
+                                <option value="1001-2000">R1001 - R2000</option>
+                                <option value="2000+">R2000+</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Message Textarea with Character Counter -->
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message" rows="6" placeholder="Please provide details about your enquiry, including any special requirements, dietary restrictions, or specific requests..." required></textarea>
+                            <div class="error-message"></div>
+                            <div class="char-count">
+                                <span id="charCount">0</span>/500 characters
+                            </div>
+                        </div>
+                    </fieldset>
+                    
+                    <!-- Navigation between steps -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary" id="backToStep1"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button type="button" class="btn btn-primary" id="nextToStep3">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                
+                <!-- ===== STEP 3: REVIEW & SUBMIT ===== -->
+                <div class="form-step" id="step3">
+                    <fieldset class="form-section">
+                        <legend><i class="fas fa-clipboard-check"></i> Review Your Enquiry</legend>
+                    
+                        
+                        <!-- Terms and Conditions Acceptance Checkbox -->
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#" target="_blank">Terms and Conditions</a> and <a href="#" target="_blank">Privacy Policy</a> *
+                            </label>
+                            <div class="error-message"></div>
+                        </div>
+                    </fieldset>
+                    
+                    <!-- Final form navigation with submit button -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary" id="backToStep2"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button type="submit" class="btn btn-primary" id="submitForm">
+                            <i class="fas fa-paper-plane"></i> Submit Enquiry
+                        </button>
+                    </div>
+                </div>
+            </form>
+            
+            <!-- ===== SUCCESS MESSAGE ===== -->
+            <!-- Displayed after successful form submission -->
+            <div class="success-message" id="successMessage" style="display: none;">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Thank You for Your Enquiry!</h2>
+                <p>We have received your enquiry and will get back to you within 24 hours.</p>
+                <p>Your reference number is: <strong id="referenceNumber"></strong></p>
+                <div class="success-actions">
+                    <a href="../index.html" class="btn btn-primary">Return to Home</a>
+                    <a href="products.html" class="btn btn-secondary">Browse Products</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER SECTION ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Company Information -->
+                <div class="footer-section">
+                    <h3>Catherine Bakery</h3>
+                    <p>Freshly baked with love since 2023. We're committed to providing the highest quality baked goods to our community.</p>
+                    <div class="socials">
+                        <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 54 Church Street, Polokwane, 0699</p>
+                    <p><i class="fas fa-phone-alt"></i> (076) 973-1104</p>
+                    <p><i class="fas fa-envelope"></i> info@catherinebakery.co.za</p>
+                </div>
+                
+                <!-- Business Hours -->
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 7am - 7pm</p>
+                    <p>Saturday: 8am - 5pm</p>
+                    <p>Sunday: 8am - 5pm</p>
+                </div>
+            </div>
+            
+            <!-- Copyright Notice -->
+            <div class="copyright">
+                <p>&copy; 2025 Catherine Bakery | Freshly Baked With Love | Student: Cathrine Letsoalo | ST10477325</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript file with multi-step form functionality and validation -->
+    <script src=
